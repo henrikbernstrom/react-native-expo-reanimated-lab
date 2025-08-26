@@ -1,0 +1,14 @@
+#!/usr/bin/env sh
+. "$(dirname -- "$0")/_/husky.sh"
+
+# Run test suite before pushing. Abort push on failure.
+echo "Running test suite before push..."
+bun run test
+RESULT=$?
+if [ $RESULT -ne 0 ]; then
+  echo "\n✖ Tests failed. Push aborted. Fix tests and try again."
+  exit 1
+fi
+
+echo "✓ Tests passed. Proceeding with push."
+exit 0
